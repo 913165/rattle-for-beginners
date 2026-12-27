@@ -1,0 +1,11 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.two_sellers.crate.given use main-given
+from RattleGenerated.Prelude use Some
+
+abbrev pub main {𝓁} : main-given {𝓁}
+main = record {
+  with_level-till-ghosts = record { level = Some 2 };
+  with_level-shelf-ghosts = record { level = Some 1 };
+}

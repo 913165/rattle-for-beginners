@@ -1,0 +1,29 @@
+#![targets("x86_64-linux")]
+
+ghost { from native.List use get_elem? as seat_at };
+
+#[total]
+fn find_seat(seats: &[u32], wanted: u32) -> Option<usize>
+    ensures found { (i : ℕ) → result ≡ Some i → seat_at seats.now i ≡ Some wanted }
+    ensures missing { result ≡ None → (i : ℕ) → seat_at seats.now i ≢ Some wanted }
+{
+    let mut i = 1;
+    while i < seats.len() {
+        if seats[i] == wanted {
+            return Some(i);
+        }
+        i += 1;
+    }
+    None
+}
+
+fn main() -> u8 {
+    let mut seats = Vec::new();
+    seats.push(12);
+    seats.push(7);
+    seats.push(31);
+    match find_seat(&seats, 31) {
+        Some(place) => if place < 100 { place as u8 } else { 100 },
+        None => 200,
+    }
+}

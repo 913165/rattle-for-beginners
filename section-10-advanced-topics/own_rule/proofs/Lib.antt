@@ -1,0 +1,12 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.core.specs.Lemmas.Auto use auto
+from Rattle.own_rule.specs use sum
+from RattleGenerated.Prelude use List, [], refl, ℕ, ◌+◌, ◌++◌, ◌∷◌, ◌≡◌
+
+pub sum-append : (one other : List ℕ) → sum (one ++ other) ≡ sum one + sum other
+sum-append [] other = omega
+sum-append (price ∷ rest) other = grind (sum-append rest other)
+
+pub ruleset default_tactic = (auto, sum-append)

@@ -38,8 +38,9 @@ Every section has its own folder, and every folder inside it is one small Rattle
 | [`section-06-live-coding-with-contracts`](section-06-live-coding-with-contracts) | Live Coding with Contracts | 6 |
 | [`section-07-going-further`](section-07-going-further) | Going Further | 4 |
 | [`section-08-verified-bank-account`](section-08-verified-bank-account) | Mini Project: A Verified Bank Account | 2 |
+| [`section-10-advanced-topics`](section-10-advanced-topics) | Advanced Topics | 8 |
 
-Sections 1, 2 and 9 have no code. The number next to each program below is the lecture number inside the section.
+Sections 1, 2, 9 and 11 have no code. The number next to each program below is the lecture number inside the section.
 
 ## Section 3: Contracts
 
@@ -101,9 +102,23 @@ section-08-verified-bank-account/
 └── bank_broken/    03 Live: Break It, and Let Rattle Catch It
 ```
 
+## Section 10: Advanced Topics
+
+```
+section-10-advanced-topics/
+├── tea_bill/       02 Contracts for Lists (Vec)
+├── seat_swap/      03 Contracts with &mut: Before and After
+├── chair_legs/     04 Recursion: Functions That Call Themselves
+├── find_seat/      05 Searching a List, with a Proof
+├── shop_prices/    06 Generics and Traits with Contracts
+├── own_rule/       07 Reusing Proofs: Your Own Small Rules
+├── two_sellers/    08 Threads Without Deadlocks
+└── pay_bills/      09 Advanced Practice
+```
+
 ## Build and run
 
-For most programs from Sections 4, 6 and 8:
+For most programs from Sections 4, 6, 8 and 10:
 
 ```bash
 cd ~/rattle/rattle/course/bank
@@ -120,7 +135,7 @@ Many folders have a text file with a mistake from the video, for example `with_m
 | Folder | Copy it into |
 |---|---|
 | `saving_end` | `proofs/Invariants.antt` |
-| `delivery` | `proofs/Lib.antt` |
+| `delivery`, `own_rule` | `proofs/Lib.antt` |
 | `contracts_practice`, `percentage` | `src/lib.rt` |
 | All others | `src/main.rt` |
 

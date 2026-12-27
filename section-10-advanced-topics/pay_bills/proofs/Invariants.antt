@@ -1,0 +1,12 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.pay_bills.crate.given use pay_all-given
+from Rattle.pay_bills.specs use sum
+from RattleGenerated.Prelude use ◌+◌, ◌≡◌
+
+abbrev pub pay_all {𝓁} : pay_all-given {𝓁, _}
+pay_all = record {
+  loop-price = λ now.
+    now.wallet.old + sum now.bills.now ≡ now.args.wallet.old + sum now.price-iterator;
+}

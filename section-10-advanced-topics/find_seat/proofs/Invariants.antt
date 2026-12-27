@@ -1,0 +1,12 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.find_seat.crate.given use find_seat-given
+from RattleGenerated.Prelude use Some, length, ℕ, ◌-◌, ◌<◌, ◌≢◌
+from native.List use get_elem?
+
+abbrev pub find_seat {𝓁} : find_seat-given {𝓁, _}
+find_seat = record {
+  loop-i = λ now. (j : ℕ) → j < now.i → get_elem? now.seats.now j ≢ Some now.wanted;
+  loop-i-measure = λ now. length now.seats - now.i;
+}

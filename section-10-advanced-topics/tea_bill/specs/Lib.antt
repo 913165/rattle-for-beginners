@@ -1,0 +1,5 @@
+from RattleGenerated.Prelude use List, [], ℕ, ◌+◌, ◌∷◌
+
+abbrev pub sum : List ℕ → ℕ
+sum [] = 0
+sum (price ∷ rest) = price + sum rest

@@ -1,0 +1,12 @@
+fn add_item(prices: &mut Vec<u32>, price: u32)
+    ensures { specs.sum prices.new ≡ specs.sum prices.old + price }
+{
+    prices.push(price);
+}
+
+fn main() -> u8 {
+    let mut prices = Vec::new();
+    add_item(&mut prices, 40);
+    add_item(&mut prices, 60);
+    prices.len().min(9) as u8
+}

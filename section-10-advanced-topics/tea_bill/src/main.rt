@@ -1,0 +1,26 @@
+fn order(tea: u32, cake: u32) -> Vec<u32>
+    ensures { result ≡ [ tea, cake ] }
+{
+    let mut prices = Vec::new();
+    prices.push(tea);
+    prices.push(cake);
+    prices
+}
+
+fn add_up(prices: &[u32]) -> u32
+    requires { specs.sum prices.now ≤ 10000 }
+    ensures { result ≡ specs.sum prices.now }
+{
+    let mut bill = 0;
+    for &price in prices {
+        bill += price;
+    }
+    bill
+}
+
+fn main() -> u8
+    ensures { result ≡ 100 }
+{
+    let prices = order(40, 60);
+    add_up(&prices) as u8
+}

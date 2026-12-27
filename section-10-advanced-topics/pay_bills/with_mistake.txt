@@ -1,0 +1,18 @@
+fn pay_all(wallet: &mut u32, bills: &[u32])
+    ensures { wallet.new + specs.sum bills.now ≡ wallet.old }
+{
+    for &price in bills {
+        *wallet -= price;
+    }
+}
+
+fn main() -> u8
+    ensures { result ≡ 50 }
+{
+    let mut wallet = 200;
+    let mut bills = Vec::new();
+    bills.push(120);
+    bills.push(30);
+    pay_all(&mut wallet, &bills);
+    wallet as u8
+}

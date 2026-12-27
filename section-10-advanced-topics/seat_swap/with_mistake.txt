@@ -1,0 +1,24 @@
+fn add_points(points: &mut u32, extra: u32)
+    requires { points.old + extra ≤ 1000 }
+    ensures { points.new ≡ points.old + extra }
+{
+    *points += extra;
+}
+
+fn swap_seats(first: &mut u32, second: &mut u32)
+    ensures { (first.new ≡ second.old) × (second.new ≡ first.old) }
+{
+    let kept = *first;
+    *first = *second;
+    *second = *first;
+}
+
+fn main() -> u8
+    ensures { result ≡ 7 }
+{
+    let mut meera = 10;
+    let mut oliver = 7;
+    add_points(&mut meera, 25);
+    swap_seats(&mut meera, &mut oliver);
+    meera as u8
+}

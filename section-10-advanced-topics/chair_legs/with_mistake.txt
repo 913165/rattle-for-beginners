@@ -1,0 +1,18 @@
+#[total]
+fn legs(chairs: u64) -> u64
+    requires { chairs ≤ 1000 }
+    ensures { result ≡ chairs * 4 }
+{
+    if chairs == 0 {
+        0
+    } else {
+        4 + legs(chairs)
+    }
+}
+
+#[total]
+fn main() -> u8
+    ensures { result ≡ 24 }
+{
+    legs(6) as u8
+}

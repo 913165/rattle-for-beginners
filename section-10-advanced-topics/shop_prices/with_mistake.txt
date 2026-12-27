@@ -1,0 +1,45 @@
+trait Priced {
+    ghost cost: { Self → ℕ };
+
+    fn price(&self) -> u32
+        ensures { result ≡ cost self.now };
+}
+
+#[derive(Drop)]
+struct Book {
+    rupees: u32,
+}
+
+#[derive(Drop)]
+struct Pen {}
+
+impl Priced for Book {
+    ghost cost = { λ it. it.rupees };
+
+    fn price(&self) -> u32 {
+        self.rupees
+    }
+}
+
+impl Priced for Pen {
+    ghost cost = { λ _. 10 };
+
+    fn price(&self) -> u32 {
+        12
+    }
+}
+
+fn bill<A: Priced, B: Priced>(one: &A, other: &B) -> u32
+    requires { A-Priced.cost one.now + B-Priced.cost other.now ≤ 1000 }
+    ensures { result ≡ A-Priced.cost one.now + B-Priced.cost other.now }
+{
+    one.price() + other.price()
+}
+
+fn main() -> u8
+    ensures { result ≡ 100 }
+{
+    let book = Book { rupees: 90 };
+    let pen = Pen {};
+    bill(&book, &pen) as u8
+}
