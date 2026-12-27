@@ -1,0 +1,15 @@
+#![dialect(Rust)]
+
+fn main() {
+    let age: u8 = 34;
+    let balance: i64 = -250;
+    let price: f64 = 49.5;
+    let is_open: bool = true;
+    let grade: char = 'A';
+    let name: &str = "Emily";
+
+    println!("{} is {} years old", name, age);
+    println!("Balance: {} rupees", balance);
+    println!("Price: {} rupees", price);
+    println!("Open: {}, grade: {}", is_open, grade);
+}

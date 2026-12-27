@@ -1,0 +1,8 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+use Rattle.delivery.crate.needs as needs
+from std.Logic use inl, inr
+
+pub delivery_charge {𝓁} : needs.delivery_charge-needs {𝓁}
+delivery_charge = record { returns = λ known. grind_qf }

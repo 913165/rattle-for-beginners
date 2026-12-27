@@ -1,0 +1,23 @@
+#![dialect(Rust)]
+
+fn discount(total: u32) -> u32 {
+    if total >= 500 {
+        50
+    } else {
+        0
+    }
+}
+
+fn main() {
+    println!("Discount for 600: {}", discount(600));
+
+    for cups in 1..=3 {
+        println!("{} cups: {} rupees", cups, cups * 40);
+    }
+
+    let mut milk: u32 = 5;
+    while milk >= 2 {
+        milk = milk - 2;
+        println!("Milk left: {}", milk);
+    }
+}

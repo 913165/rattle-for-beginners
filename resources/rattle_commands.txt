@@ -1,0 +1,33 @@
+Anthropic's Rattle for Beginners - Build Rattle
+Run these in Ubuntu (WSL 2 on Windows, or 64-bit Linux). You need an Intel or AMD
+processor with AVX2, about 32 GB of memory for Linux, and 10 GB of free disk space.
+
+STEP 1 - The tools (about 2 minutes)
+sudo apt-get update
+sudo apt-get install -y build-essential git curl
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source ~/.cargo/env
+sudo curl -fL -o /usr/local/bin/bazel https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-linux-amd64
+sudo chmod +x /usr/local/bin/bazel
+
+Check:
+gcc --version | head -1
+rustup --version
+
+STEP 2 - Download Rattle (about 1 minute)
+cd ~
+git clone --depth 1 https://github.com/anthropics/rattle
+cd ~/rattle/antt
+rustup target add x86_64-unknown-linux-musl
+
+STEP 3 - Build (our PC: 2 hours 34 minutes; the official guide says 4 to 6 hours)
+cd ~/rattle/rattle
+time ./bootstrap.sh
+
+The build is done when you see:  Stages 4 and 5 are equal.
+ls -lh build/rattle
+
+IF IT STOPS
+free -h          memory: "total" should be about 32 GB or more
+df -h ~          disk: at least 10 GB should be free
+Then run  time ./bootstrap.sh  again. It begins from the start.

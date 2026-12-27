@@ -1,0 +1,6 @@
+load("//bazel:rules.bzl", "rattle_binary")
+
+rattle_binary(
+    name = "b_03_variables",
+    deps = ["//library/std"],
+)

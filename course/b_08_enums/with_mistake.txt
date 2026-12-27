@@ -1,0 +1,20 @@
+#![dialect(Rust)]
+
+enum Payment {
+    Cash(u32),
+    Card,
+    Voucher(u32),
+}
+
+fn show(payment: Payment) {
+    match payment {
+        Payment::Cash(amount) => println!("Cash: {} rupees", amount),
+        Payment::Card => println!("Card"),
+    }
+}
+
+fn main() {
+    show(Payment::Cash(120));
+    show(Payment::Card);
+    show(Payment::Voucher(10));
+}

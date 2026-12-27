@@ -1,0 +1,21 @@
+SYMBOLS FOR RATTLE CONTRACTS
+Copy a symbol from here and paste it into your code. Save your file as UTF-8.
+
+Symbol   Meaning                    Unicode   Shortcut idea
+≡        is equal to                2261      eqv
+≤        less than or equal to      2264      leq
+×        and                        00D7      andd
+⊎        or                         228E      orr
+→        implies                    2192      imp
+
+EXAMPLES
+requires { amount ≤ balance }
+ensures { result ≡ balance - amount }
+requires { (0 < amount) × (amount ≤ balance) }
+ensures { (result ≡ a) ⊎ (result ≡ b) }
+
+NOTES
+- These symbols are for contracts only. In normal code, write <= and ==.
+- On Windows: press the Windows key and the full stop, then open the symbols.
+- In Microsoft Word: type the Unicode code, then press Alt + X.
+- In your editor: make a live template or a snippet for each symbol.

@@ -1,0 +1,34 @@
+A REQUEST FOR AN AI TOOL THAT WRITES RATTLE CODE AND PROOFS
+Before you start, copy these two folders from the Rattle project into your AI tool's skills folder:
+  skills/rattle
+  skills/antt
+
+Change the parts in <angle brackets>.
+----------------------------------------------------------------------
+
+1. WHAT I WANT
+Write a Rattle function called <withdraw> that <takes money out of a wallet and returns what is left>.
+Prove that it follows the contract below.
+
+2. THE CONTRACT (do not change it)
+fn withdraw(balance: u64, amount: u64) -> u64
+    requires { amount ≤ balance }
+    ensures { result ≡ balance - amount }
+
+3. HOW TO WORK
+After every change, run:  bazel run //<my/package>:<name>.dev
+Read the open goals and continue until none are left.
+Then run the full build:  bazel build //<my/package>:<name>
+Only the full build counts.
+
+4. RULES
+- Do not change requires or ensures, and do not add new ones.
+- Do not use proved = False, unproved or axioms.
+- If you can't prove something, stop. Tell me which goal is open, and why.
+
+----------------------------------------------------------------------
+BEFORE YOU ACCEPT THE RESULT, CHECK:
+[ ] The ensures is still exactly the same.
+[ ] The requires is still exactly the same.
+[ ] BUILD.bazel has no proved = False, no unproved and no axioms.
+[ ] The full build passes on your own machine.
