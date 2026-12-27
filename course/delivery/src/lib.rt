@@ -1,5 +1,0 @@
-pub fn delivery_charge(bill: u64) -> u64
-    ensures { result ≤ 50 }
-{
-    if bill < 500 { 40 } else { 0 }
-}

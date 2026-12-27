@@ -1,9 +1,0 @@
-fn share(total: u8, people: u8) -> u8
-    requires { 0 < people }
-{
-    total / people
-}
-
-fn main() -> u8 {
-    share(100, 4)
-}

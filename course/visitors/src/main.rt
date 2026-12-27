@@ -1,9 +1,0 @@
-fn add_visitor(count: u8) -> u8
-    requires { count < 255 }
-{
-    count + 1
-}
-
-fn main() -> u8 {
-    add_visitor(41)
-}

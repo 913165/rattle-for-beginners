@@ -1,6 +1,0 @@
-#![dialect(Rust)]
-
-fn main() {
-    println!("Welcome to our tea shop!");
-    println!("We open at {} in the morning.", 9);
-}
