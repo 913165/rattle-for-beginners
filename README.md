@@ -10,8 +10,12 @@ Rattle is a programming language from Anthropic. You write down what your code m
 2. Download this repo in Ubuntu and copy the programs into your Rattle folder:
 
    ```bash
+   git clone https://github.com/913165/rattle-for-beginners
+   cd rattle-for-beginners
    bash install.sh
    ```
+
+   All programs go into one folder, `~/rattle/rattle/course`, so the commands are the same as in the videos.
 
 3. Run the first program:
 
@@ -22,63 +26,80 @@ Rattle is a programming language from Anthropic. You write down what your code m
 
 The first run can take a few minutes, because Rattle checks its standard library once.
 
-## The programs
+## Sections
 
-Every folder in `course` is one small project.
+Every section has its own folder, and every folder inside it is one small Rattle project.
 
-### Section 3: Contracts
+| Folder | Section | Programs |
+|---|---|---|
+| [`section-03-contracts`](section-03-contracts) | Contracts | 1 |
+| [`section-04-hands-on-setup`](section-04-hands-on-setup) | Hands-On Setup | 1 |
+| [`section-05-language-basics`](section-05-language-basics) | Language Basics | 10 |
+| [`section-06-live-coding-with-contracts`](section-06-live-coding-with-contracts) | Live Coding with Contracts | 6 |
+| [`section-07-going-further`](section-07-going-further) | Going Further | 4 |
+| [`section-08-verified-bank-account`](section-08-verified-bank-account) | Mini Project: A Verified Bank Account | 2 |
 
-| Folder | What it shows |
-|---|---|
-| [contracts_practice](course/contracts_practice) | The contracts from the practice lecture |
+Sections 1, 2 and 9 have no code. The number next to each program below is the lecture number inside the section.
 
-### Section 4: Hands-On Setup
+## Section 3: Contracts
 
-| Folder | What it shows |
-|---|---|
-| [wallet_app](course/wallet_app) | Your first proof: take money out of a wallet |
+```
+section-03-contracts/
+└── contracts_practice/    07 Practice: Read Five Contracts
+```
 
-### Section 5: Language Basics
+## Section 4: Hands-On Setup
 
-| Folder | What it shows |
-|---|---|
-| [b_02_first](course/b_02_first) | What a program looks like |
-| [b_03_variables](course/b_03_variables) | `let` and `mut` |
-| [b_04_types](course/b_04_types) | Numbers, true/false and text |
-| [b_05_functions](course/b_05_functions) | Input and output |
-| [b_06_loops](course/b_06_loops) | `if`, `while` and `for` |
-| [b_07_structs](course/b_07_structs) | Keep data together |
-| [b_08_enums](course/b_08_enums) | Enums and `match` |
-| [b_09_ownership](course/b_09_ownership) | One owner for every value |
-| [b_10_borrowing](course/b_10_borrowing) | `&` and `&mut` |
-| [b_11_practice](course/b_11_practice) | A small library program |
+```
+section-04-hands-on-setup/
+└── wallet_app/    04 Demo: A Proof That Passes and One That Fails
+```
 
-### Section 6: Live Coding with Contracts
+## Section 5: Language Basics
 
-| Folder | What it shows |
-|---|---|
-| [my_first](course/my_first) | Your own project with a contract |
-| [cinema](course/cinema) | Book cinema seats safely |
-| [cinema_call](course/cinema_call) | A call that is not allowed |
-| [cinema_weak](course/cinema_weak) | A weak contract, and how to fix it |
-| [visitors](course/visitors) | Overflow |
-| [share_bill](course/share_bill) | Divide by zero |
+```
+section-05-language-basics/
+├── b_02_first/        02 What a Rattle Program Looks Like
+├── b_03_variables/    03 Variables: let and mut
+├── b_04_types/        04 Types: Numbers, True/False and Text
+├── b_05_functions/    05 Functions: Input and Output
+├── b_06_loops/        06 Decisions and Loops: if, while, for
+├── b_07_structs/      07 Structs: Keep Data Together
+├── b_08_enums/        08 Enums and match
+├── b_09_ownership/    09 Ownership in Simple Words
+├── b_10_borrowing/    10 Borrowing: & and &mut
+└── b_11_practice/     11 Practice: Read a Small Program
+```
 
-### Section 7: Going Further
+## Section 6: Live Coding with Contracts
 
-| Folder | What it shows |
-|---|---|
-| [saving_box](course/saving_box) | A loop with a proof |
-| [saving_end](course/saving_end) | Prove that a loop ends |
-| [percentage](course/percentage) | A type with a rule |
-| [delivery](course/delivery) | A small proof by hand |
+```
+section-06-live-coding-with-contracts/
+├── my_first/       02 Create Your Own Rattle Project
+├── cinema/         03 Live: Book Cinema Seats Safely
+├── cinema_call/    04 Live: A Call That Is Not Allowed
+├── cinema_weak/    05 Live: Fix a Weak Contract
+├── visitors/       07 Overflow and Divide by Zero (overflow)
+└── share_bill/     07 Overflow and Divide by Zero (divide by zero)
+```
 
-### Section 8: Verified Bank Account
+## Section 7: Going Further
 
-| Folder | What it shows |
-|---|---|
-| [bank](course/bank) | Deposit, withdraw and transfer |
-| [bank_broken](course/bank_broken) | Two mistakes that Rattle catches |
+```
+section-07-going-further/
+├── saving_box/    03 Live: A Loop with a Proof
+├── saving_end/    04 Proving That a Loop Ends
+├── percentage/    05 Types with Rules: Invariants
+└── delivery/      06 When Rattle Needs Your Help: Writing a Small Proof
+```
+
+## Section 8: Mini Project: A Verified Bank Account
+
+```
+section-08-verified-bank-account/
+├── bank/           02 Live: Deposit, Withdraw and Transfer
+└── bank_broken/    03 Live: Break It, and Let Rattle Catch It
+```
 
 ## Build and run
 

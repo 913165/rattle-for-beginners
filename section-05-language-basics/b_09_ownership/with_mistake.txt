@@ -1,0 +1,11 @@
+#![dialect(Rust)]
+
+fn deliver(parcel: String) {
+    println!("Delivered: {}", parcel);
+}
+
+fn main() {
+    let parcel = String::from("Book for Arjun");
+    deliver(parcel);
+    println!("I still have: {}", parcel);
+}

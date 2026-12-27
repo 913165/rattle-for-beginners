@@ -1,0 +1,8 @@
+fn share(total: u8, people: u8) -> u8
+{
+    total / people
+}
+
+fn main() -> u8 {
+    share(100, 4)
+}

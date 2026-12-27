@@ -1,0 +1,32 @@
+fn deposit(balance: u64, amount: u64) -> u64
+    requires { balance + amount ≤ 1000000 }
+    ensures { result ≡ balance + amount }
+{
+    balance + amount
+}
+
+fn withdraw(balance: u64, amount: u64) -> u64
+    requires { amount ≤ balance }
+    ensures { result ≡ balance - amount }
+{
+    balance - amount
+}
+
+fn transfer(payer: u64, receiver: u64, amount: u64) -> (u64, u64)
+    requires { receiver + amount ≤ 1000000 }
+    ensures {
+        (result.0 ≡ payer - amount)
+        × (result.1 ≡ receiver + amount)
+        × (result.0 + result.1 ≡ payer + receiver)
+    }
+{
+    (payer - amount, receiver + amount)
+}
+
+fn main() -> u8
+    ensures { result ≡ 30 }
+{
+    let priya = deposit(0, 90);
+    let (rest, _daniel) = transfer(priya, 10, 40);
+    withdraw(rest, 20) as u8
+}

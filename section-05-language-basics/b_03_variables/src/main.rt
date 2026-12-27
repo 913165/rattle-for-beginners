@@ -1,0 +1,10 @@
+#![dialect(Rust)]
+
+fn main() {
+    let price = 40;
+    let mut cups = 2;
+    println!("{} cups cost {} rupees", cups, cups * price);
+
+    cups = 3;
+    println!("{} cups cost {} rupees", cups, cups * price);
+}

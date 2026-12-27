@@ -10,7 +10,7 @@ if [ ! -x "$RATTLE/build/rattle" ]; then
   exit 1
 fi
 mkdir -p "$RATTLE/course"
-for d in "$HERE"/course/*/; do
+for d in "$HERE"/section-*/*/; do
   n="$(basename "$d")"
   if [ -e "$RATTLE/course/$n" ]; then
     echo "skipped  $n (it is already there)"

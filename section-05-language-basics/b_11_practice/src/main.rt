@@ -1,0 +1,30 @@
+#![dialect(Rust)]
+
+struct Book {
+    title: String,
+    copies: u32,
+}
+
+enum Answer {
+    Lent(u32),
+    NoneLeft,
+}
+
+fn lend(book: &mut Book) -> Answer {
+    if book.copies == 0 {
+        return Answer::NoneLeft;
+    }
+    book.copies = book.copies - 1;
+    Answer::Lent(book.copies)
+}
+
+fn main() {
+    let mut book = Book { title: String::from("Tea at Home"), copies: 2 };
+
+    for name in ["Meera", "Oliver", "Kavya"] {
+        match lend(&mut book) {
+            Answer::Lent(left) => println!("{} gets {}, {} left", name, book.title, left),
+            Answer::NoneLeft => println!("Sorry {}, none left", name),
+        }
+    }
+}
